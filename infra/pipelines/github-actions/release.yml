@@ -1,0 +1,67 @@
+name: release
+
+# Progressive rollout pipeline (T124; Constitution Development Workflow):
+# staging deploy -> smoke tests -> canary promotion -> prod rollout.
+# Triggered manually from main after the CI pipeline (ci.yml) succeeds.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: staging
+        type: choice
+        options: [staging, production]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: read
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  deploy-staging:
+    if: github.event.inputs.environment == 'staging'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Deploy to AKS staging
+        uses: azure/k8s-deploy@v5
+        with:
+          manifests: |
+            infra/helm/coachforge/templates/api-staging.yaml
+            infra/helm/coachforge/templates/ai-services-staging.yaml
+      - name: Smoke tests
+        run: |
+          ./infra/pipelines/smoke/run-smoke.sh staging
+
+  canary-production:
+    if: github.event.inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Deploy canary (10%)
+        uses: azure/k8s-deploy@v5
+        with:
+          manifests: |
+            infra/helm/coachforge/templates/api-canary.yaml
+      - name: Wait + observe error rate (5 min)
+        run: sleep 300
+      - name: Promote or rollback
+        run: |
+          ERROR_RATE=$(./infra/pipelines/release/check-error-rate.sh)
+          if [ "$ERROR_RATE" -gt 1 ]; then
+            echo "Error rate $ERROR_RATE% exceeds 1% — rolling back"
+            ./infra/pipelines/release/rollback.sh
+            exit 1
+          fi
+          ./infra/pipelines/release/promote-full.sh

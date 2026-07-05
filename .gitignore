@@ -1,0 +1,293 @@
+# =============================================================================
+# CoachForge .gitignore
+# =============================================================================
+# This file is the single source of truth for what NOT to track in git.
+# See the per-section comments for what each block covers.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# OS / editor noise
+# -----------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+*.orig
+*.rej
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+.fleet/
+.idea_modules/
+.ionide/
+
+# -----------------------------------------------------------------------------
+# Secrets, keys, certificates
+# -----------------------------------------------------------------------------
+# NEVER commit secrets. Key Vault / Terraform state / local dev overrides
+# all belong here.
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+.env
+.env.*
+!.env.example
+secrets/
+secrets.yaml
+secrets.json
+.terraform/terraform.tfstate
+.terraform/terraform.tfstate.backup
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+crash.log
+crash.*.log
+.vault-token
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+.gcp-creds.json
+aws-credentials.json
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+*.log
+*.log.*
+logs/
+logs/**
+!logs/.gitkeep
+serilog-*.json
+nohup.out
+
+# -----------------------------------------------------------------------------
+# .NET / C# / ASP.NET Core / Blazor
+# -----------------------------------------------------------------------------
+# Build output
+bin/
+obj/
+out/
+*.dll
+*.pdb
+*.exe
+*.so
+*.dylib
+
+# Test results
+TestResults/
+*.coverage
+*.coveragexml
+coverage*/
+coverage.*.xml
+coverage.json
+coverage.xml
+*.trx
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.vs/
+.vscode/
+.idea/
+
+# Rider / ReSharper / VS
+_*.sln
+*.swr
+*.[Cc]ache
+*.sln.cache
+.vs/
+[Bb]in/
+[Oo]bj/
+
+# Publish / artifacts
+publish/
+*.pubxml
+*.pubxml.user
+*.publishproj
+*.pubhtm
+
+# ASP.NET Core / Blazor
+wwwroot/dist/
+wwwroot/lib/
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+*.user
+
+# Roslyn / analyzers
+*.ruleset
+# Allow .editorconfig
+!.editorconfig
+!global.json
+
+# -----------------------------------------------------------------------------
+# Python (AI services, scripts)
+# -----------------------------------------------------------------------------
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+downloads/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.python-version.bak
+
+# Poetry
+.venv/
+.python-version
+poetry.lock
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# mypy / ruff
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+
+# Distribution
+*.egg-info/
+*.whl
+*.tar.gz
+*.zip
+
+# -----------------------------------------------------------------------------
+# Node / npm (only used by tooling like .opencode; keep optional)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# -----------------------------------------------------------------------------
+# Docker
+# -----------------------------------------------------------------------------
+# Keep Dockerfile and docker-compose.yml tracked; ignore runtime artifacts
+# .dockerignore handles what the image build context excludes.
+
+# -----------------------------------------------------------------------------
+# Terraform
+# -----------------------------------------------------------------------------
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+.terraform.tfstate.lock.info
+crash.log
+crash.*.log
+
+# -----------------------------------------------------------------------------
+# Helm / Kubernetes
+# -----------------------------------------------------------------------------
+# Charts themselves are tracked; ignore rendered output and lock files
+charts/*/charts/
+*.tgz
+**/values.local.yaml
+
+# -----------------------------------------------------------------------------
+# Azure / AKS / Terraform plan files
+# -----------------------------------------------------------------------------
+*.tfplan
+*.tfplan.json
+.terraform.lock.hcl
+
+# -----------------------------------------------------------------------------
+# IDE / tooling caches
+# -----------------------------------------------------------------------------
+.history/
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# -----------------------------------------------------------------------------
+# Test / coverage outputs
+# -----------------------------------------------------------------------------
+coveragereport/
+lcov.info
+*.gcda
+*.gcno
+
+# -----------------------------------------------------------------------------
+# Generated / build outputs from frontend (Blazor WASM)
+# -----------------------------------------------------------------------------
+wwwroot/_framework/
+wwwroot/_content/
+bin/Debug/
+bin/Release/
+obj/Debug/
+obj/Release/
+*.userprefs
+
+# -----------------------------------------------------------------------------
+# Backup / scratch
+# -----------------------------------------------------------------------------
+*.bak
+*.swp
+*.tmp
+*.orig
+*.rej
+*~
+.DS_Store
+
+# -----------------------------------------------------------------------------
+# Local-only configuration overrides
+# -----------------------------------------------------------------------------
+.local/
+local.properties
+*.local
+*.local.*

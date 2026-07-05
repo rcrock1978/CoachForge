@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CoachForge.Api/CoachForge.Api.csproj" />
+    <Project Path="src/CoachForge.Application/CoachForge.Application.csproj" />
+    <Project Path="src/CoachForge.Domain/CoachForge.Domain.csproj" />
+    <Project Path="src/CoachForge.Infrastructure/CoachForge.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CoachForge.Api.Tests/CoachForge.Api.Tests.csproj" />
+    <Project Path="tests/CoachForge.Application.Tests/CoachForge.Application.Tests.csproj" />
+    <Project Path="tests/CoachForge.Architecture.Tests/CoachForge.Architecture.Tests.csproj" />
+    <Project Path="tests/CoachForge.Domain.Tests/CoachForge.Domain.Tests.csproj" />
+    <Project Path="tests/CoachForge.Infrastructure.Tests/CoachForge.Infrastructure.Tests.csproj" />
+  </Folder>
+  <Project Path="../frontend/CoachForge.Client.Tests/CoachForge.Client.Tests.csproj" />
+  <Project Path="../frontend/CoachForge.Client/CoachForge.Client.csproj" />
+</Solution>

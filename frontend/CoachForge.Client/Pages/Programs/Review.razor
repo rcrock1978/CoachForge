@@ -1,0 +1,89 @@
+@page "/programs/{Id:guid}"
+@using CoachForge.Client.Services
+@inject ProgramsClient Client
+@inject NavigationManager Nav
+
+<PageTitle>Program review — CoachForge</PageTitle>
+
+<h1>Program review</h1>
+
+@if (_program is null)
+{
+    <p><em>Loading…</em></p>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h3 class="card-title">@_program.Title</h3>
+            <p class="card-text">
+                <strong>Goal:</strong> @_program.GoalType ·
+                <strong>Duration:</strong> @_program.DurationWeeks weeks ·
+                <strong>State:</strong> <span class="badge bg-primary">@_program.State</span>
+            </p>
+            <p class="card-text">
+                <strong>Start:</strong> @_program.StartDate.ToString("yyyy-MM-dd") ·
+                <strong>End:</strong> @_program.EndDate.ToString("yyyy-MM-dd")
+            </p>
+        </div>
+    </div>
+
+    @if (_program.State == "InReview")
+    {
+        <button class="btn btn-success me-2" @onclick="ApproveAsync" disabled="@_busy">Approve</button>
+        <button class="btn btn-warning me-2" @onclick="RejectAsync" disabled="@_busy">Reject (return to Draft)</button>
+    }
+    @if (_program.State == "Approved")
+    {
+        <button class="btn btn-primary" @onclick="ActivateAsync" disabled="@_busy">Activate</button>
+    }
+    @if (_program.State == "Active")
+    {
+        <button class="btn btn-secondary" @onclick="CompleteAsync" disabled="@_busy">Complete</button>
+    }
+    @if (_program.State == "Completed")
+    {
+        <button class="btn btn-dark" @onclick="ArchiveAsync" disabled="@_busy">Archive</button>
+    }
+}
+
+@if (_error is not null)
+{
+    <div class="alert alert-danger mt-3">@_error</div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private ProgramDto? _program;
+    private string? _error;
+    private bool _busy;
+
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _error = null;
+        try { _program = await Client.GetAsync(Id); }
+        catch (Exception ex) { _error = ex.Message; }
+    }
+
+    private async Task ApproveAsync() => await TransitionAsync("Approved");
+    private async Task RejectAsync() => await TransitionAsync("Draft");
+    private async Task ActivateAsync() => await TransitionAsync("Active");
+    private async Task CompleteAsync() => await TransitionAsync("Completed");
+    private async Task ArchiveAsync() => await TransitionAsync("Archived");
+
+    private async Task TransitionAsync(string target)
+    {
+        _busy = true;
+        _error = null;
+        try
+        {
+            await Client.TransitionAsync(Id, target);
+            await LoadAsync();
+        }
+        catch (Exception ex) { _error = ex.Message; }
+        finally { _busy = false; }
+    }
+}

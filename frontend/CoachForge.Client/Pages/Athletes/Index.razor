@@ -1,0 +1,67 @@
+@page "/athletes"
+@using CoachForge.Client.Services
+@inject AthletesClient Client
+
+<PageTitle>Athletes — CoachForge</PageTitle>
+
+<h1>Athletes</h1>
+
+<div class="mb-3">
+    <input type="text" @bind="_search" @bind:event="oninput" placeholder="Search by name or email" class="form-control" style="max-width: 320px; display: inline-block;" />
+    <button class="btn btn-primary ms-2" @onclick="LoadAsync">Refresh</button>
+    <a class="btn btn-secondary ms-2" href="/athletes/new">New athlete</a>
+</div>
+
+@if (_items is null)
+{
+    <p><em>Loading…</em></p>
+}
+else if (_items.Count == 0)
+{
+    <div class="alert alert-info">No athletes yet. Use "New athlete" to add the first one.</div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in _items)
+            {
+                <tr>
+                    <td>@a.DisplayName</td>
+                    <td>@a.Email</td>
+                    <td>@a.CreatedAt.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<AthleteSummaryDto>? _items;
+    private string _search = string.Empty;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        try
+        {
+            var page = await Client.ListAsync(_search);
+            _items = page.Items.ToList();
+        }
+        catch (Exception ex)
+        {
+            // The toast/snackbar surface is a T040 follow-up; for now
+            // the failure is logged to the browser console.
+            Console.Error.WriteLine($"Failed to load athletes: {ex.Message}");
+            _items = new List<AthleteSummaryDto>();
+        }
+    }
+}
